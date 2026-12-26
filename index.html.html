@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KairoBridge Talent Solutions | Placement &amp; Staffing Partner</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #13171d;
+      --surface2: #191f27;
+      --border: #262e3a;
+      --text: #f3f5f8;
+      --muted: #a6b0bf;
+      --accent: #facc15;
+      --accent-hover: #eab308;
+      --dark: #0b0d10;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1d1b0f 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 16, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--dark);
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+    }
+    .brand-name { font-size: 17px; font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--dark);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .hero {
+      padding: 72px 0 52px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--accent);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.5vw, 48px);
+      line-height: 1.14;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--accent); }
+    .hero-copy {
+      color: var(--muted);
+      font-size: 16.5px;
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 24px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14.5px;
+      display: inline-block;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: var(--dark); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .panel {
+      background: linear-gradient(180deg, var(--surface2) 0%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .panel h3 {
+      font-size: 14px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 14px;
+    }
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+      color: #dbe2ec;
+    }
+    .check-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .tick { color: var(--accent); font-weight: 800; }
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      padding: 14px 0 42px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .stat span { font-size: 13px; color: var(--muted); }
+    section { padding: 60px 0; border-top: 1px solid var(--border); }
+    .section-head { max-width: 650px; margin-bottom: 28px; }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+    h2 { font-size: 29px; line-height: 1.22; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); font-size: 15px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .pill {
+      font-size: 12px;
+      color: #d6dde8;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .faq-list { display: grid; gap: 10px; max-width: 840px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+    details p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+    .apply-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    form { display: grid; gap: 13px; }
+    label { font-size: 12.5px; color: var(--muted); display: block; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .email-link { color: var(--accent); text-decoration: underline; }
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(250, 204, 21, 0.08);
+      font-size: 13.5px;
+      color: #f3f5f8;
+    }
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .hero, .apply-wrap { grid-template-columns: 1fr; }
+      .hero { padding-top: 44px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <div class="badge">KB</div>
+        <div>
+          <div class="brand-name">KairoBridge Talent Solutions</div>
+          <div class="brand-sub">Placement &amp; Staffing Partner</div>
+        </div>
+      </a>
+      <nav class="links">
+        <a href="#roles">Roles</a>
+        <a href="#employers">Employers</a>
+        <a href="#industries">Industries</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="#apply" class="nav-cta">Apply / Hire</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Verified Hiring &bull; Pan-India Placements</span>
+        <h1>Connecting <span>Ready Talent</span> with Growing Teams.</h1>
+        <p class="hero-copy">
+          KairoBridge Talent Solutions helps freshers and experienced professionals land verified roles faster, while giving employers pre-screened shortlists without hiring delays.
+        </p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#apply">Submit CV / Apply Now</a>
+          <a class="btn btn-outline" href="#employers">Partner With Us</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Why Teams &amp; Candidates Choose Us</h3>
+        <ul class="check-list">
+          <li><span class="tick">&#10003;</span><span>Zero registration fees charged to job seekers</span></li>
+          <li><span class="tick">&#10003;</span><span>Pre-screened profiles matched by role, shift, and salary</span></li>
+          <li><span class="tick">&#10003;</span><span>Support for single openings and bulk hiring drives</span></li>
+          <li><span class="tick">&#10003;</span><span>Direct HR interview scheduling with clear feedback</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="stat">
+        <strong>Zero Fee</strong>
+        <span>For candidates applying through us</span>
+      </div>
+      <div class="stat">
+        <strong>4 Core Verticals</strong>
+        <span>Support, Ops, Sales &amp; Accounts</span>
+      </div>
+      <div class="stat">
+        <strong>Pre-Screened</strong>
+        <span>Communication &amp; notice-period checked</span>
+      </div>
+      <div class="stat">
+        <strong>Pan-India</strong>
+        <span>On-site, hybrid &amp; remote mandates</span>
+      </div>
+    </div>
+
+    <section id="roles">
+      <div class="section-head">
+        <span class="kicker">Hiring Domains</span>
+        <h2>Roles We Place Regularly</h2>
+        <p class="section-sub">Entry-level, executive, and team-lead openings across high-demand business operations.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Customer Support</h3>
+          <p>Voice, blended, chat, and email support teams for domestic and international processes.</p>
+          <div class="pills">
+            <span class="pill">Voice</span>
+            <span class="pill">Chat &amp; Email</span>
+            <span class="pill">Tech Support</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Back Office &amp; Ops</h3>
+          <p>Accuracy-focused roles handling documentation, verification, reporting, and client workflows.</p>
+          <div class="pills">
+            <span class="pill">Loan Support</span>
+            <span class="pill">MIS &amp; Excel</span>
+            <span class="pill">KYC / Ops</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Sales &amp; Growth</h3>
+          <p>Target-driven inside sales, outbound calling, retention, and field business development.</p>
+          <div class="pills">
+            <span class="pill">Inside Sales</span>
+            <span class="pill">B2B / B2C</span>
+            <span class="pill">Retention</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Accounts &amp; Admin</h3>
+          <p>Day-to-day bookkeeping, billing coordination, HR operations, and office administration.</p>
+          <div class="pills">
+            <span class="pill">Tally &amp; GST</span>
+            <span class="pill">Billing</span>
+            <span class="pill">Admin / HR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="employers">
+      <div class="section-head">
+        <span class="kicker">Solutions</span>
+        <h2>Built for Both Employers &amp; Job Seekers</h2>
+        <p class="section-sub">Structured hiring workflows that save time for HR teams and give candidates real clarity.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>For Employers &amp; HR Teams</h3>
+          <p>Share your job description, salary range, and shift timings. We source, screen for communication and stability, and deliver interview-ready candidates aligned to your joining timeline.</p>
+          <div class="pills">
+            <span class="pill">Bulk Hiring</span>
+            <span class="pill">Lateral Roles</span>
+            <span class="pill">Fast Shortlists</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>For Candidates (Freshers &amp; Experienced)</h3>
+          <p>Send your updated resume once with your preferred city, shift, and target role. Our team matches your profile with verified openings and coordinates interview rounds directly.</p>
+          <div class="pills">
+            <span class="pill">Freshers Welcome</span>
+            <span class="pill">Verified Openings</span>
+            <span class="pill">No Candidate Fee</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="industries">
+      <div class="section-head">
+        <span class="kicker">Sectors</span>
+        <h2>Industries We Support</h2>
+        <p class="section-sub">Flexible staffing support tailored to fast-moving operational teams.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>BPO &amp; Customer Experience</h3>
+          <p>High-volume voice, chat, email, and escalation desks for domestic and global accounts.</p>
+        </div>
+        <div class="card">
+          <h3>Banking, NBFC &amp; FinTech</h3>
+          <p>Loan processing, document verification, collections coordination, and client servicing.</p>
+        </div>
+        <div class="card">
+          <h3>E-Commerce, EdTech &amp; SaaS</h3>
+          <p>Inside sales, learner counseling, order operations, and account management teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-head">
+        <span class="kicker">How It Works</span>
+        <h2>Simple 3-Step Placement Process</h2>
+        <p class="section-sub">From initial submission to final offer coordination without unnecessary delays.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Submit Profile or JD</h3>
+          <p>Candidates send their details below, or employers share open job requirements.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Screening &amp; Matching</h3>
+          <p>We check role relevance, communication clarity, shift preference, and notice period.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Interview &amp; Onboarding</h3>
+          <p>Shortlisted candidates move straight into HR and manager rounds through final offer coordination.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <span class="kicker">Quick Answers</span>
+        <h2>Frequently Asked Questions</h2>
+        <p class="section-sub">Common questions from candidates and hiring managers.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Do candidates have to pay any fee to apply?</summary>
+          <p>No. KairoBridge Talent Solutions does not charge candidates for resume submission, screening, or interview scheduling.</p>
+        </details>
+        <details>
+          <summary>Can freshers apply through this form?</summary>
+          <p>Yes. We regularly place graduates and undergraduates in entry-level customer support, back office, and inside sales roles.</p>
+        </details>
+        <details>
+          <summary>How can companies share hiring requirements?</summary>
+          <p>Select "Company (Hiring)" in the form below and send your job requirement directly to kairobridge.hr@gmail.com.</p>
+        </details>
+        <details>
+          <summary>Do you support remote and hybrid roles?</summary>
+          <p>Yes. Mention your preferred work mode (on-site, hybrid, or remote) and city in the message box so we can match accordingly.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="apply-wrap">
+        <div>
+          <span class="kicker">Get In Touch</span>
+          <h2>Apply for a Role or Hire Talent</h2>
+          <p class="section-sub" style="margin-bottom: 18px;">
+            Fill the details below and click Send Inquiry — it opens your phone or laptop email app ready to send to our HR desk.
+          </p>
+          <div class="card">
+            <h3>Official HR Desk</h3>
+            <p>Email: <a class="email-link" href="mailto:kairobridge.hr@gmail.com">kairobridge.hr@gmail.com</a></p>
+            <p style="margin-top: 10px;">
+              Candidates can attach their PDF/DOC resume directly inside the email app before tapping Send.
+            </p>
+          </div>
+        </div>
+        <div class="form-box">
+          <form id="kbMailForm" action="mailto:kairobridge.hr@gmail.com" method="GET" enctype="text/plain">
+            <div>
+              <label for="inquiry_type">Inquiry Type</label>
+              <select id="inquiry_type" name="Inquiry Type" required>
+                <option value="">Select an option...</option>
+                <option value="Job Seeker (Candidate)">Job Seeker (Candidate)</option>
+                <option value="Company (Hiring)">Company (Hiring)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="name">Full Name / Company Name</label>
+                <input id="name" type="text" name="Name" placeholder="Enter your name or company" required />
+              </div>
+              <div>
+                <label for="phone">Phone / WhatsApp Number</label>
+                <input id="phone" type="tel" name="Phone" placeholder="Enter active mobile number" required />
+              </div>
+            </div>
+            <div>
+              <label for="email">Email Address</label>
+              <input id="email" type="email" name="Email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="message">Role, City &amp; Details</label>
+              <textarea id="message" name="Details" rows="3" placeholder="Share target role, experience level, city, or hiring requirement..." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Send Inquiry via Email</button>
+          </form>
+          <div id="resultBox" class="result-box">
+            <strong>Your inquiry is ready to send to kairobridge.hr@gmail.com:</strong>
+            <div class="result-actions">
+              <a id="openMailApp" class="btn btn-primary" href="mailto:kairobridge.hr@gmail.com">Open Email / Gmail App</a>
+              <button id="copyInquiry" class="btn btn-outline" type="button">Copy Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 KairoBridge Talent Solutions. All rights reserved.</div>
+      <div>HR Desk: <a class="email-link" href="mailto:kairobridge.hr@gmail.com">kairobridge.hr@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("kbMailForm");
+      var resultBox = document.getElementById("resultBox");
+      var openMailApp = document.getElementById("openMailApp");
+      var copyBtn = document.getElementById("copyInquiry");
+      var savedText = "";
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var type = document.getElementById("inquiry_type").value;
+        var name = document.getElementById("name").value.trim();
+        var phone = document.getElementById("phone").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var msg = document.getElementById("message").value.trim();
+
+        var subject = "New Inquiry (" + type + ") - " + name;
+        savedText =
+          "Inquiry Type: " + type + "
+" +
+          "Name / Company: " + name + "
+" +
+          "Phone / WhatsApp: " + phone + "
+" +
+          "Email: " + email + "
+
+" +
+          "Details:
+" + msg + "
+
+" +
+          "(Attach CV or Job Description before sending.)";
+
+        var mailtoUrl =
+          "mailto:kairobridge.hr@gmail.com?subject=" +
+          encodeURIComponent(subject) +
+          "&body=" +
+          encodeURIComponent(savedText);
+
+        openMailApp.setAttribute("href", mailtoUrl);
+        resultBox.style.display = "block";
+        window.location.href = mailtoUrl;
+      });
+
+      copyBtn.addEventListener("click", function () {
+        if (!savedText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(savedText).then(function () {
+            copyBtn.textContent = "Copied!";
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
